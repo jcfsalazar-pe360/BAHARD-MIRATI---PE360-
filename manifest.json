@@ -1,0 +1,26 @@
+{
+  "name": "BAHARD MIRATI",
+  "short_name": "BAHARD MIRATI",
+  "description": "Plataforma comunitaria e informativa PE360 — El resplandor que abre camino al diseño divino.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060b16",
+  "theme_color": "#060b16",
+  "icons": [
+    {
+      "src": "./assets/images/logo_bahard.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/images/logo_bahard.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./",
+  "scope": "./"
+}

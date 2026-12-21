@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BAHARD MIRATI · PE360</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="assets/images/logo_bahard.png" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HEADER -->
+    <header class="top-header px-3 py-2 sm:px-5">
+      <div class="flex items-center justify-between gap-2 min-w-0">
+        <div class="flex items-center min-w-0">
+          <button onclick="navigate('inicio')" class="flex items-center text-left group min-w-0" aria-label="Inicio PE360">
+            <img src="assets/images/logo_pe360_header.png" alt="PE360" id="header-logo-img" class="header-logo-pe360 shrink-0 group-hover:scale-[1.03] transition" />
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1 shrink-0">
+          <button onclick="navigate('estandar-biblico')" class="hidden sm:inline-flex touch-target items-center gap-1.5 px-2.5 rounded-full bg-amber-500/15 border border-amber-400/50 text-amber-200 text-xs font-semibold hover:bg-amber-500/25 transition" title="Estándar Bíblico de Liderazgo">
+            <span>⚖️</span>
+            <span data-i18n="biblicalBtn">Estándar Bíblico</span>
+          </button>
+
+          <!-- Language Selector -->
+          <div class="relative">
+            <button onclick="toggleLangMenu()" class="touch-target top-icon-pill rounded-full bg-white/5 border border-amber-400/35 hover:border-amber-300/70 text-xs transition px-2 gap-1" title="Cambiar Idioma" aria-label="Cambiar Idioma">
+              <img src="assets/images/icon_idioma.png" alt="Idioma" class="top-icon-img top-icon-lang" />
+              <span id="current-lang-badge" class="text-[10px] font-bold text-amber-300 uppercase">ES</span>
+            </button>
+            <div id="lang-dropdown" class="hidden absolute right-0 mt-2 w-48 max-w-[85vw] spiritual-card p-1.5 z-50 text-xs max-h-[65vh] overflow-y-auto shadow-2xl">
+              <button onclick="setLang('es')" data-lang-opt="es" class="lang-opt-btn"><span>🇪🇸</span><span>Español</span><span class="ml-auto text-[10px] text-amber-300 font-bold">ES</span></button>
+              <button onclick="setLang('en')" data-lang-opt="en" class="lang-opt-btn"><span>🇺🇸</span><span>English</span><span class="ml-auto text-[10px] text-amber-300 font-bold">EN</span></button>
+              <button onclick="setLang('zh')" data-lang-opt="zh" class="lang-opt-btn"><span>🇨🇳</span><span>中文 (简体)</span><span class="ml-auto text-[10px] text-amber-300 font-bold">ZH</span></button>
+              <button onclick="setLang('hi')" data-lang-opt="hi" class="lang-opt-btn"><span>🇮🇳</span><span>हिन्दी</span><span class="ml-auto text-[10px] text-amber-300 font-bold">HI</span></button>
+              <button onclick="setLang('ar')" data-lang-opt="ar" class="lang-opt-btn"><span>🇸🇦</span><span>العربية</span><span class="ml-auto text-[10px] text-amber-300 font-bold">AR</span></button>
+              <button onclick="setLang('bn')" data-lang-opt="bn" class="lang-opt-btn"><span>🇧🇩</span><span>বাংলা</span><span class="ml-auto text-[10px] text-amber-300 font-bold">BN</span></button>
+              <button onclick="setLang('pt')" data-lang-opt="pt" class="lang-opt-btn"><span>🇧🇷</span><span>Português</span><span class="ml-auto text-[10px] text-amber-300 font-bold">PT</span></button>
+              <button onclick="setLang('ru')" data-lang-opt="ru" class="lang-opt-btn"><span>🇷🇺</span><span>Русский</span><span class="ml-auto text-[10px] text-amber-300 font-bold">RU</span></button>
+              <button onclick="setLang('ja')" data-lang-opt="ja" class="lang-opt-btn"><span>🇯🇵</span><span>日本語</span><span class="ml-auto text-[10px] text-amber-300 font-bold">JA</span></button>
+              <button onclick="setLang('fr')" data-lang-opt="fr" class="lang-opt-btn"><span>🇫🇷</span><span>Français</span><span class="ml-auto text-[10px] text-amber-300 font-bold">FR</span></button>
+            </div>
+          </div>
+
+          <!-- Search Button -->
+          <button onclick="openSearchModal()" class="touch-target top-icon-circle rounded-full bg-white/5 border border-amber-400/30 hover:border-amber-300/70 transition" aria-label="Buscar"><img src="assets/images/icon_buscar.png" alt="Buscar" class="top-icon-img" /></button>
+
+          <!-- Notifications Button -->
+          <button onclick="openNotifModal()" class="relative touch-target top-icon-circle rounded-full bg-white/5 border border-amber-400/30 hover:border-amber-300/70 transition" aria-label="Notificaciones">
+            <img src="assets/images/icon_notificaciones.png" alt="Notificaciones" class="top-icon-img" />
+            <span id="notif-dot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_6px_rgba(251,191,36,0.9)] animate-pulse"></span>
+          </button>
+
+          <!-- Hamburger Menu -->
+          <div class="relative">
+            <button onclick="toggleMainMenu()" class="touch-target top-icon-circle rounded-full bg-white/5 border border-amber-400/30 hover:border-amber-300/70 transition" aria-label="Menú"><img src="assets/images/icon_menu.png" alt="Menú" class="top-icon-img" /></button>
+            <div id="main-menu-dropdown" class="hidden absolute right-0 mt-2 w-64 max-w-[calc(100vw-24px)] spiritual-card p-2 z-50 text-sm shadow-2xl max-h-[75vh] overflow-y-auto">
+              <div class="flex items-center justify-between px-2.5 py-1.5 border-b border-white/10 mb-1">
+                <span class="font-bold text-amber-300" data-i18n="menuTitle">Menú PE360</span>
+                <button onclick="toggleMainMenu()" class="touch-target text-slate-400 hover:text-white">✕</button>
+              </div>
+              <button onclick="navigate('somos'); toggleMainMenu()" class="w-full text-left px-2.5 py-2.5 rounded-lg hover:bg-amber-500/15 flex items-center gap-2.5"><span>ℹ️</span> <span data-i18n="menuInfo">Acerca de / Pilares</span></button>
+              <button onclick="navigate('perfil'); toggleMainMenu()" class="w-full text-left px-2.5 py-2.5 rounded-lg hover:bg-amber-500/15 flex items-center gap-2.5"><span>👤</span> <span data-i18n="menuProfile">Perfil del usuario</span></button>
+              <button onclick="navigate('estandar-biblico'); toggleMainMenu()" class="w-full text-left px-2.5 py-2.5 rounded-lg hover:bg-amber-500/15 flex items-center gap-2.5"><span>⚖️</span> <span data-i18n="menuBiblical">Estándar Bíblico</span></button>
+              <button onclick="navigate('licencias'); toggleMainMenu()" class="w-full text-left px-2.5 py-2.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-400/25 text-amber-200 font-semibold flex items-center gap-2.5"><span>📜</span> <span data-i18n="menuLicenses">Licencias Safe Creative</span></button>
+              <button onclick="navigate('temas'); toggleMainMenu()" class="w-full text-left px-2.5 py-2.5 rounded-lg hover:bg-amber-500/15 flex items-center gap-2.5"><span>🎨</span> <span data-i18n="menuThemes">Temas / Fondos</span></button>
+              <button onclick="openSecurityModal(); toggleMainMenu()" class="w-full text-left px-2.5 py-2.5 rounded-lg hover:bg-amber-500/15 flex items-center gap-2.5"><span>🛡️</span> <span data-i18n="menuSecurity">Seguridad y Privacidad</span></button>
+              <button onclick="navigate('privacidad'); toggleMainMenu()" class="w-full text-left px-2.5 py-2.5 rounded-lg hover:bg-amber-500/15 flex items-center gap-2.5"><span>📄</span> <span data-i18n="menuPrivacy">Política de Privacidad</span></button>
+              <button onclick="navigate('terminos'); toggleMainMenu()" class="w-full text-left px-2.5 py-2.5 rounded-lg hover:bg-amber-500/15 flex items-center gap-2.5"><span>📋</span> <span data-i18n="menuTerms">Términos de Uso</span></button>
+              <button onclick="clearLocalCache(); toggleMainMenu()" class="w-full text-left px-2.5 py-2.5 rounded-lg hover:bg-amber-500/15 flex items-center gap-2.5"><span>🧹</span> <span data-i18n="menuClearCache">Limpiar caché</span></button>
+              <button id="menu-sound-btn" onclick="toggleSoundMute()" class="w-full text-left px-2.5 py-2.5 rounded-lg hover:bg-amber-500/15 flex items-center gap-2.5 text-amber-200 font-semibold"><span>🔊</span> <span>Sonido Activado</span></button>
+              <button onclick="navigate('soporte-ia'); toggleMainMenu()" class="w-full text-left px-2.5 py-2.5 rounded-lg hover:bg-amber-500/15 flex items-center gap-2.5"><span>🤖</span> <span data-i18n="menuAI">Ayuda y Soporte IA</span></button>
+              <div class="border-t border-white/10 my-1"></div>
+              <button onclick="resetLocalDataPrompt(); toggleMainMenu()" class="w-full text-left px-2.5 py-2.5 rounded-lg hover:bg-red-500/20 text-red-300 flex items-center gap-2.5"><span>🗑️</span> <span data-i18n="menuResetData">Restablecer datos locales</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Quick Pill Strip -->
+      <div class="mt-1.5 pt-1.5 border-t border-white/10 grid grid-cols-4 sm:flex sm:justify-end gap-1.5 text-[11px]">
+        <button onclick="navigate('perfil')" class="quick-pill-btn"><img src="assets/images/nav_perfil.png" alt="Mi Perfil" class="quick-pill-icon" /><span data-i18n="quickProfile">Mi Perfil</span></button>
+        <button onclick="navigate('temas')" class="quick-pill-btn"><span class="text-sm leading-none">🎨</span><span data-i18n="quickThemes">Temas</span></button>
+        <button onclick="navigate('encuestas')" class="quick-pill-btn"><img src="assets/images/btn_top_encuestas.png" alt="Encuestas" class="quick-pill-icon" /><span data-i18n="quickSurveys">Encuestas</span></button>
+        <button onclick="navigate('entrevista')" class="quick-pill-btn"><img src="assets/images/btn_top_pe360.png" alt="PE360" class="quick-pill-icon" /><span data-i18n="quickPE360">PE360</span></button>
+      </div>
+    </header>
+
+    <!-- MAIN DYNAMIC VIEWPORT -->
+    <main id="app-view" class="flex-1 px-3 py-4 sm:px-5 view-enter w-full overflow-x-hidden"></main>
+
+    <!-- SPIRITUAL FOOTER + GOOGLE PLAY COMPLIANCE DISCLAIMER -->
+    <footer class="px-4 py-4 mt-4 border-t border-amber-400/25 text-center text-xs sm:text-sm bg-black/30 space-y-2">
+      <div class="font-semibold text-amber-300 tracking-wide">
+        🇻🇪 "Bá-áretz" · En la tierra (🇻🇪Venezuela🇻🇪), Mi Reflejo (Mi Gobierno 🙏⚖️🙏)
+      </div>
+      <p class="text-[11px] text-slate-300 max-w-2xl mx-auto leading-relaxed bg-white/5 border border-white/10 rounded-xl p-2.5">
+        <strong data-i18n="footerDisclaimerStrong">Aviso Institucional:</strong> BAHARD MIRATI / PE360 es una plataforma privada y comunitaria. No está afiliada, asociada ni representa a ninguna entidad gubernamental oficial.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] text-amber-300">
+        <button onclick="navigate('privacidad')" class="underline hover:text-amber-200 py-1 px-2" data-i18n="menuPrivacy">Política de Privacidad</button>
+        <span class="text-slate-500">·</span>
+        <button onclick="navigate('terminos')" class="underline hover:text-amber-200 py-1 px-2" data-i18n="menuTerms">Términos de Uso</button>
+        <span class="text-slate-500">·</span>
+        <button onclick="navigate('somos')" class="underline hover:text-amber-200 py-1 px-2" data-i18n="footerAbout">Acerca de</button>
+        <span class="text-slate-500">·</span>
+        <button onclick="navigate('licencias')" class="underline hover:text-amber-200 py-1 px-2" data-i18n="footerLicenses">Licencias Safe Creative</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <nav class="bottom-nav">
+    <div class="max-w-[1120px] mx-auto grid grid-cols-5">
+      <button onclick="navigate('inicio')" data-nav="inicio" class="nav-item active">
+        <img src="assets/images/nav_inicio.png" alt="Inicio" class="nav-icon-img" />
+        <span data-i18n="navHome">Inicio</span>
+      </button>
+      <button onclick="navigate('red')" data-nav="red" class="nav-item">
+        <img src="assets/images/nav_red.png" alt="Red" class="nav-icon-img" />
+        <span data-i18n="navSocial">Cuaderno</span>
+      </button>
+      <button onclick="navigate('decretos')" data-nav="decretos" class="nav-item">
+        <img src="assets/images/nav_decretos.png" alt="Decretos" class="nav-icon-img" />
+        <span data-i18n="navDecrees">Decretos</span>
+      </button>
+      <button onclick="navigate('soporte-ia')" data-nav="soporte-ia" class="nav-item">
+        <img src="assets/images/nav_soporte_ia.png" alt="Soporte IA" class="nav-icon-img" />
+        <span data-i18n="navAI">Soporte IA</span>
+      </button>
+      <button onclick="navigate('perfil')" data-nav="perfil" class="nav-item">
+        <img src="assets/images/nav_perfil.png" alt="Perfil" class="nav-icon-img" />
+        <span data-i18n="navProfile">Perfil</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- SEARCH MODAL -->
+  <div id="search-modal" class="hidden fixed inset-0 z-[9999] bg-slate-950/90 backdrop-blur-md flex items-start justify-center p-4 modal-safe-top">
+    <div class="spiritual-card w-full max-w-lg p-4">
+      <div class="flex items-center justify-between mb-3">
+        <button onclick="closeModal('search-modal')" class="btn-back-premium">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span data-i18n="back">Volver</span>
+        </button>
+        <h3 class="font-bold text-amber-300 text-sm" data-i18n="searchModalTitle">🔍 Buscador Global</h3>
+        <button onclick="closeModal('search-modal')" class="touch-target text-slate-400 hover:text-white text-lg">✕</button>
+      </div>
+      <input id="global-search-input" type="text" oninput="runGlobalSearch(this.value)" data-i18n-ph="searchModalPh" placeholder="Busca decretos, encuestas, pilares, proyectos, libros..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-amber-400/40 text-white text-sm focus:outline-none focus:border-amber-300" />
+      <div id="global-search-results" class="mt-3 max-h-80 overflow-y-auto space-y-2 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- NOTIFICATIONS MODAL -->
+  <div id="notif-modal" class="hidden fixed inset-0 z-[9999] bg-slate-950/90 backdrop-blur-md flex items-start justify-center p-4 modal-safe-top">
+    <div class="spiritual-card w-full max-w-md p-4">
+      <div class="flex items-center justify-between mb-3">
+        <button onclick="closeModal('notif-modal')" class="btn-back-premium">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          <span data-i18n="back">Volver</span>
+        </button>
+        <h3 class="font-bold text-amber-300 text-sm" data-i18n="notifModalTitle">🔔 Notificaciones</h3>
+        <button onclick="closeModal('notif-modal')" class="touch-target text-slate-400 hover:text-white text-lg">✕</button>
+      </div>
+      <div class="mb-3 p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/35 flex items-center justify-between gap-2 text-xs">
+        <span class="text-slate-200 font-medium" data-i18n="notifAudioLabel">Audio / Música de fondo</span>
+        <button id="notif-sound-btn" onclick="toggleSoundMute()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-200 font-bold hover:bg-amber-500/30 transition">🔊 Sonido Activado</button>
+      </div>
+      <div id="notif-list" class="space-y-2.5 max-h-80 overflow-y-auto text-xs"></div>
+    </div>
+  </div>
+
+  <!-- GENERIC ACTION MODAL -->
+  <div id="action-modal" class="hidden fixed inset-0 z-[9999] bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 modal-safe-top">
+    <div class="spiritual-card w-full max-w-md p-5 max-h-[85vh] overflow-y-auto" id="action-modal-body"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-box" class="hidden fixed top-16 right-4 z-50 px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs shadow-2xl max-w-[90vw]"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/entrevista_i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/licenses_data.js"></script>
+  <script src="js/app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then((reg) => console.log('Service Worker registrado:', reg.scope))
+        .catch((err) => console.error('Error al registrar Service Worker:', err));
+    });
+  }
+</script>
+</body>
+</html>

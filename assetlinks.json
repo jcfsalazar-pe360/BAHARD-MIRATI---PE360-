@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.netlify.bahardmirati_pe360.twa",
+        "sha256_cert_fingerprints": ["1F:B3:25:1A:B5:A7:1A:AD:A7:79:7E:C8:7C:19:D9:7F:F9:A6:8B:F1:DD:4D:B1:2B:C5:4E:13:A6:EE:BA:DB:27"]
+      }
+    }]
